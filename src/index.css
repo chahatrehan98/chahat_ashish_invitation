@@ -17,9 +17,16 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes embroider-turn {
-  from { transform: rotate(-14deg) scale(.95); }
-  to { transform: rotate(0) scale(1); }
+@keyframes letter-unfold {
+  0% { opacity: 0; transform: translateY(13%) scale(.94); }
+  30% { opacity: 0; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes petal-drift {
+  from { transform: translate(-8px, -26px) rotate(-22deg); opacity: 0; }
+  35% { opacity: .78; }
+  to { transform: translate(14px, 16px) rotate(27deg); }
 }
 
 @keyframes foil-flash {
