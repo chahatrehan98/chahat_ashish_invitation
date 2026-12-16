@@ -121,20 +121,11 @@ function FloralSpray({ id, className, embossed = false }: { id: string; classNam
   </svg>
 }
 
-function PavilionFrieze() {
-  return <svg viewBox="0 0 1000 184" preserveAspectRatio="xMidYMax meet" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-1 -z-10 mx-auto w-full min-w-[620px] max-w-[1150px] text-[#bd7549]/55">
-    <defs>
-      <g id="pavilion" fill="none" stroke="currentColor">
-        <path d="M0 36C25 32 28 5 62 0c34 5 37 32 62 36ZM0 36h124v7H0ZM9 43v84m8-84v84m90-84v84m8-84v84M0 127h124v6H0Zm-6 6h136m-145 6h154M17 95V67c9-2 13-12 20-18 8 6 13 16 25 18 12-2 17-12 25-18 7 6 11 16 20 18v28M62 67v60M24 36C34 19 46 7 62 0c16 7 28 19 38 36M45 36Q52 10 62 0q10 10 17 36M57 0l5-10 5 10" />
-        <path d="M2 39h120m-110 9v75m100-75v75M19 86h40m7 0h39" strokeDasharray="2 2" />
-      </g>
-    </defs>
-    <path d="M0 157h1000M0 163h1000M0 174h1000" fill="none" stroke="currentColor" />
-    {[[18,16,1],[152,50,.72],[255,58,.67],[354,50,.72],[435,16,1.05],[562,50,.72],[659,58,.67],[752,50,.72],[858,16,1]].map(([x,y,s],i) => <use key={i} href="#pavilion" transform={`translate(${x} ${y}) scale(${s})`} />)}
-  </svg>
+function Brocade({ className = '' }: { className?: string }) {
+  return <div aria-hidden="true" className={`pointer-events-none h-3 border-y border-[#a26c3f] bg-[#702b34] bg-(image:--brocade) bg-[size:14px_14px] bg-center ${className}`} />
 }
 
-function EnvelopeCover() {
+function WeddingCover() {
   const [opened, setOpened] = useState(false)
   const letter = useRef<HTMLHeadingElement>(null)
 
@@ -144,68 +135,76 @@ function EnvelopeCover() {
   }
 
   return (
-    <section aria-label="Open the wedding invitation" className="relative isolate grid min-h-[min(770px,calc(100svh-62px))] place-items-center overflow-hidden border-b-2 border-[#ba7845] bg-[radial-gradient(ellipse_at_50%_35%,#8e2928_0%,#671818_53%,#410b0e_100%)] px-5 pt-14 pb-18 text-center text-paper sm:px-10 sm:py-14">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffe7ac2b_0.65px,transparent_0.65px)] bg-[size:8px_8px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-2 -z-10 border border-gold/65 sm:inset-3" />
-      <svg viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[43%] w-full text-[#e4ac65]">
-        <path d="M-10 266Q12 201 70 196q10-60 109-66 32-53 143-55 47-42 119-37 101-2 159-38 58 36 159 38 72-5 119 37 111 2 143 55 99 6 109 66 58 5 80 70" fill="none" stroke="#3b0b0d" strokeWidth="11" />
-        <path d="M-10 266Q12 201 70 196q10-60 109-66 32-53 143-55 47-42 119-37 101-2 159-38 58 36 159 38 72-5 119 37 111 2 143 55 99 6 109 66 58 5 80 70" fill="none" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M-10 266Q12 201 70 196q10-60 109-66 32-53 143-55 47-42 119-37 101-2 159-38 58 36 159 38 72-5 119 37 111 2 143 55 99 6 109 66 58 5 80 70" transform="translate(0 10)" fill="none" stroke="currentColor" strokeWidth="1" />
-      </svg>
-      <PavilionFrieze />
-      <FloralSpray id="cover-upper-left" className="pointer-events-none absolute -top-[2%] -left-4 -z-10 w-[clamp(144px,26vw,375px)] drop-shadow-[0_8px_12px_#38090d88]" />
-      <FloralSpray id="cover-upper-right" className="pointer-events-none absolute -top-[2%] -right-4 -z-10 w-[clamp(144px,26vw,375px)] -scale-x-100 drop-shadow-[0_8px_12px_#38090d88]" />
-      <FloralSpray id="cover-lower-left" className="pointer-events-none absolute -bottom-[4%] -left-6 -z-10 w-[clamp(150px,23vw,330px)] -scale-y-100" />
-      <FloralSpray id="cover-lower-right" className="pointer-events-none absolute -right-6 -bottom-[4%] -z-10 w-[clamp(150px,23vw,330px)] rotate-180" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        {[[14,28],[24,58],[76,21],[86,43],[73,74],[9,60],[92,55],[31,15]].map(([x,y], i) => <span key={i} className="absolute h-2.5 w-1.5 rounded-[70%_25%] bg-[#df9173] opacity-70 shadow-[0_0_6px_#f3a38770] motion-safe:animate-[petal-drift_3.8s_ease-out_both]" style={{ left: `${x}%`, top: `${y}%`, rotate: `${i*32}deg`, animationDelay: `${i * .12}s` }} />)}
-      </div>
-
-      <div className="mx-auto w-full max-w-[390px]">
-        <p className={`${label} mb-4 text-[#ffe2ad]`}>A wedding invitation from the Rehan family</p>
-        <div className="relative isolate h-[clamp(385px,59svh,505px)] w-full rounded-md bg-[#e7dac2] text-wine shadow-[0_22px_65px_#310607ba,0_0_0_1px_#e5b172] [perspective:1100px]">
-          <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-md bg-[radial-gradient(ellipse_at_50%_25%,#fff9ea_0%,#e9dcc2_100%)]">
-            <div className="absolute inset-2 rounded-xs border border-[#b18e5a]/55" />
-            <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(#ae9366_0.6px,transparent_0.6px)] [background-size:6px_6px]" />
-            <FloralSpray id="emboss-bottom-left" embossed className="absolute -bottom-3 -left-2 w-[39%] -scale-y-100 opacity-90" />
-            <FloralSpray id="emboss-bottom-right" embossed className="absolute -right-2 -bottom-3 w-[39%] rotate-180 opacity-90" />
-            <svg viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[52%] w-full" fill="none"><path d="M0 216 200 14 400 216" stroke="#ac946d" strokeOpacity=".4" /></svg>
-          </div>
-
-          <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[57%] origin-top transition-[transform,opacity] duration-[900ms] ease-in-out ${opened ? 'pointer-events-none opacity-0 [transform:rotateX(168deg)]' : ''}`}>
-            <div className="absolute inset-0 drop-shadow-[0_5px_5px_#4e321c60]">
-              <div className="absolute inset-0 overflow-hidden rounded-t-md bg-[linear-gradient(140deg,#f8efdb,#fff9e9_60%,#e1d1b4)] [clip-path:polygon(0_0,100%_0,100%_15%,50%_100%,0_15%)]">
-                <FloralSpray id="emboss-top-left" embossed className="absolute -top-2 -left-2 w-[46%]" />
-                <FloralSpray id="emboss-top-right" embossed className="absolute -top-2 -right-2 w-[46%] -scale-x-100" />
-              </div>
-            </div>
-          </div>
-
-          {!opened ? <>
-            <button type="button" onClick={open} aria-label="Tap to open the wedding invitation" className="group absolute top-[55%] left-1/2 z-20 grid -translate-x-1/2 -translate-y-1/2 cursor-pointer justify-items-center gap-2 rounded-full p-2 focus-visible:outline-[#5c162b]">
-              <span className="mb-1 whitespace-nowrap text-sm font-semibold tracking-[.17em] text-[#67452f]">Tap to open</span>
-              <span className="relative grid size-[91px] place-items-center rounded-[44%_48%_45%_49%] border-2 border-[#9d4548] bg-[radial-gradient(circle_at_34%_21%,#a64348,#5f1425_61%,#410a18)] font-serif text-[39px] leading-none text-[#ffe4ac] shadow-[0_7px_14px_#4e221d70,inset_0_0_0_3px_#541024] transition-transform group-hover:scale-105 group-active:scale-95">
-                <span aria-hidden="true" className="absolute inset-[8px] rounded-full border border-[#da995d]/60" />
-                <span>C<i className="text-[.55em]">&amp;</i>A</span>
-              </span>
-            </button>
-            <div className="absolute inset-x-8 bottom-[10%] grid justify-items-center gap-1.5">
-              <span className="text-bronze"><Flower size={18} /></span>
-              <h1 className="font-serif text-[clamp(34px,4vw,45px)] leading-none tracking-[-.04em]">Chahat <i>&amp;</i> Ashish</h1>
-              <p className="text-sm text-[#684a3e]">The wedding invitation</p>
-            </div>
-          </> : <div className="absolute inset-[5%] z-20 flex flex-col items-center justify-center rounded-sm border border-[#b88a54]/75 bg-[radial-gradient(ellipse_at_top,#fffaf0,#fff3de)] px-4 py-6 shadow-[0_9px_25px_#84644938] motion-safe:animate-[letter-unfold_.85s_ease-out_both]">
-            <span className="text-bronze"><Flower size={32} /></span>
-            <p className={`${label} mt-5 text-bronze`}>The Rehan family invites you</p>
-            <h1 ref={letter} tabIndex={-1} className="mt-4 font-serif text-[clamp(42px,6vw,57px)] leading-[.89] tracking-[-.05em] focus-visible:outline-2 focus-visible:outline-offset-4">Chahat Rehan <i className="my-1 block text-[.64em] text-bronze">&amp;</i> Ashish Rajput</h1>
-            <p className="mt-4 text-sm text-muted">Marivila Rajendra · Ambala Cantt</p>
-            <a href="#wedding-date" className={`${button} mt-5 bg-wine px-4 text-paper hover:bg-[#702038]`}>Discover the wedding date <Icon name="down" size={16} /></a>
-          </div>}
+    <section aria-label="Wedding invitation cover" className="relative isolate h-[100svh] min-h-[540px] overflow-hidden bg-[#efbea8] text-center sm:h-[min(980px,calc(100svh-32px))] sm:min-h-[700px]">
+      <img src="/wedding-pavilion.webp" width="864" height="1536" alt="" className="absolute inset-0 size-full object-cover" />
+      <div className="absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b from-[#fff0df]/80 via-[#fff0df]/55 to-transparent" />
+      {opened && <>
+        <div className="absolute inset-x-8 top-[7%] grid justify-items-center motion-safe:animate-[card-rise_.8s_.65s_ease-out_both]">
+          <Flower size={29} />
+          <p className={`${label} mt-2`}>The wedding invitation of</p>
+          <h1 ref={letter} tabIndex={-1} className="mt-4 font-serif text-[clamp(38px,9vw,62px)] leading-[.85] font-semibold tracking-[-.045em] focus-visible:outline-2">Chahat Rehan <i className="my-2 block text-[.54em] text-bronze">&amp;</i> Ashish Rajput</h1>
         </div>
-        <a href="#wedding-date" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#530f15]/85 px-3 text-sm font-semibold text-[#ffe2ad] hover:text-white">{opened ? 'Continue to the invitation' : 'Skip to the invitation'} <Icon name="down" size={16} /></a>
-      </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {[[17,21],[25,42],[76,13],[86,39],[67,74],[9,52],[92,53],[35,15]].map(([x,y], i) => <span key={i} className="absolute h-2.5 w-1.5 rounded-[70%_25%] bg-[#ab514d] opacity-70 motion-safe:animate-[petal-drift_3.8s_ease-out_both]" style={{ left: `${x}%`, top: `${y}%`, rotate: `${i*32}deg`, animationDelay: `${i * .17}s` }} />)}
+        </div>
+      </>}
+      {(['left', 'right'] as const).map(side => (
+        <div key={side} aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 bg-[#d59987] transition-transform duration-[1250ms] ease-[cubic-bezier(.6,.06,.19,1)] ${side === 'left' ? `[clip-path:inset(0_50%_0_0)] ${opened ? '-translate-x-[52%]' : ''}` : `[clip-path:inset(0_0_0_50%)] ${opened ? 'translate-x-[52%]' : ''}`}`}>
+          <img src="/wedding-gate.webp" width="864" height="1536" alt="" fetchPriority={side === 'left' ? 'high' : 'auto'} className="absolute inset-0 size-full object-cover" />
+          <div className="absolute inset-2 border border-[#ffdfab]/80" />
+          <span className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-[#643e2e]/80 shadow-[2px_0_3px_#3e2412]" />
+        </div>
+      ))}
+      {!opened ? <>
+        <p className={`${label} absolute inset-x-0 top-[5.5%] z-20 mx-auto w-fit max-w-[82%] rounded-3xl border border-[#b98a5b] bg-[#fff1dc] px-4 py-2.5 text-bronze shadow-lg`}>From the Rehan family</p>
+        <div className="absolute inset-x-0 bottom-3 z-20 bg-gradient-to-t from-[#d7a096] via-[#d7a096]/95 to-transparent px-4 pt-9 pb-4 sm:pb-8">
+          <div className="mb-2 flex items-center justify-center gap-2 text-[#714230]"><span className="h-px w-8 bg-current" /><Flower size={22} /><span className="h-px w-8 bg-current" /></div>
+          <h1 className="font-serif text-[clamp(45px,11vw,67px)] leading-none font-semibold tracking-[-.05em]">Chahat <i className="text-[.7em]">&amp;</i> Ashish</h1>
+          <p className={`${label} mt-2 mb-3 text-wine`}>The Wedding Invitation</p>
+          <button type="button" onClick={open} className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-[#9d6146] bg-[#fff2dc] px-6 font-serif text-xl font-bold text-wine shadow-[0_4px_12px_#55292341] transition-colors hover:bg-white">Tap to Open <Icon name="arrow" size={17} /></button>
+        </div>
+      </> : <a href="#family-invitation" className="absolute inset-x-0 bottom-8 z-20 mx-auto inline-flex min-h-12 w-fit items-center gap-2 rounded-full border border-[#a37149] bg-[#fff1db] px-5 text-sm font-semibold text-wine shadow-lg motion-safe:animate-[card-rise_.6s_1s_ease-out_both]">Scroll to the invitation <Icon name="down" size={17} /></a>}
+      <Brocade className="absolute inset-x-0 bottom-0 z-30" />
     </section>
   )
+}
+
+const portraits: { name: string; role: string; initial: string; src?: string }[] = [
+  { name: 'Chahat Rehan', role: 'The Bride', initial: 'C' },
+  { name: 'Ashish Rajput', role: 'The Groom', initial: 'A' },
+]
+
+function Portrait({ person }: { person: (typeof portraits)[number] }) {
+  const [failed, setFailed] = useState(false)
+  return <figure className="min-w-0">
+    <div className="relative mx-auto grid aspect-[3/4] w-full max-w-[170px] place-items-center overflow-hidden rounded-t-full border-[3px] border-[#fff8eb] bg-[radial-gradient(ellipse_at_top,#f5d8bd,#dca893)] shadow-[0_0_0_1px_#aa7751,0_8px_16px_#6a38202b]">
+      <Embroidery className="absolute inset-x-0 top-[21%] w-full text-[#744231]/40" />
+      <span aria-hidden="true" className="relative font-serif text-[clamp(49px,13vw,74px)] text-[#733e35] italic">{person.initial}</span>
+      {person.src && !failed && <img src={person.src} alt={person.name} loading="lazy" onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover" />}
+    </div>
+    <figcaption className="mt-4"><p className={`${label} text-bronze`}>{person.role}</p><p className="mt-1 font-serif text-[clamp(23px,5.7vw,32px)] leading-none font-semibold">{person.name}</p></figcaption>
+  </figure>
+}
+
+function Countdown() {
+  const weddingDay = Date.parse('2027-04-19T00:00:00+05:30')
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(interval)
+  }, [])
+  const seconds = Math.max(0, Math.floor((weddingDay - now) / 1000))
+  const units = [['Days', Math.floor(seconds / 86400)], ['Hours', Math.floor(seconds / 3600) % 24], ['Minutes', Math.floor(seconds / 60) % 60], ['Seconds', seconds % 60]] as const
+  if (now >= weddingDay) return null
+  return <div className="mx-auto mt-7 max-w-[360px] text-center">
+    <p className="mb-3 font-serif text-xl font-semibold italic">Until our wedding day</p>
+    <dl className="grid grid-cols-4 gap-1.5" aria-label="Countdown to 19 April 2027 in Indian Standard Time">
+      {units.map(([unit, value]) => <div key={unit} className="flex min-w-0 flex-col-reverse items-center gap-1">
+        <dt className="text-xs font-semibold text-bronze">{unit}</dt>
+        <dd className="grid min-h-12 w-full place-items-center rounded-sm border border-[#c69a73] bg-[#fff8ea] px-1 font-serif text-[28px] leading-none font-semibold tabular-nums">{String(value).padStart(2, '0')}</dd>
+      </div>)}
+    </dl>
+  </div>
 }
 
 const foilWidth = 560
@@ -275,20 +274,11 @@ function ScratchCard() {
     if (percent === 100) reveal()
   }
 
-  return <div className="relative mx-auto w-full max-w-[450px] sm:px-4">
-    <div className="relative isolate rounded-t-[10rem] rounded-b-md border border-gold/65 bg-[radial-gradient(ellipse_at_top,#8b3650_0%,#571730_60%,#420f25_100%)] px-5 pt-9 pb-6 text-center shadow-[0_28px_85px_#230817b0] sm:px-9 sm:pt-11">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-[7px] -z-10 rounded-t-[9.5rem] rounded-b-sm border border-gold/50" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-[13px] -z-10 rounded-t-[9rem] rounded-b-sm border border-gold/20 bg-[radial-gradient(#f6cf9830_0.75px,transparent_0.75px)] bg-[size:9px_9px]" />
-      <Embroidery className="pointer-events-none absolute top-[12%] left-[6%] -z-10 w-[30%] text-gold/28" />
-      <Embroidery className="pointer-events-none absolute top-[12%] right-[6%] -z-10 w-[30%] text-gold/28" />
-      <div className="mx-auto grid size-16 place-items-center rounded-full border border-gold/70 bg-[#60203a] font-serif text-[30px] text-gold shadow-[0_0_0_4px_#edc78a33]">
-        <span>C<i className="text-[.63em]">&amp;</i>A</span>
-      </div>
-      <p className={`${label} mt-6 text-gold`}>A note from the bride</p>
-      <h2 className="mt-2 font-serif text-5xl leading-[.9] tracking-[-.04em] text-paper sm:text-[63px]">{revealed ? 'You’re Invited' : 'A Little Secret'}</h2>
-      <p className="mt-3 mb-5 text-sm text-[#f2dbc9]">{revealed ? 'Let the celebrations begin.' : 'The date is hiding beneath the gold.'}</p>
-
-      <div className="relative isolate flex min-h-[89px] items-center justify-center overflow-hidden rounded-sm border border-gold/75 bg-[#fff0d7] px-2 text-[#4a172c]">
+  return <div className="relative mx-auto w-full max-w-[384px]">
+    <div className="relative rounded-md border border-[#be925f] bg-[#fcf0d9] px-2 pt-2 pb-1 text-center shadow-[0_8px_18px_#69402122]">
+      <div className="relative isolate flex min-h-[130px] items-center justify-center overflow-hidden rounded-sm border border-[#9e774f] bg-[radial-gradient(ellipse_at_center,#fff9e9,#f4dfbb)] px-2 text-[#4a172c]">
+        <FloralSpray id="scratch-left" embossed className="pointer-events-none absolute top-0 left-0 -z-10 w-[28%] opacity-80" />
+        <FloralSpray id="scratch-right" embossed className="pointer-events-none absolute right-0 bottom-0 -z-10 w-[28%] rotate-180 opacity-80" />
         <div aria-hidden={!revealed} className="py-2">
           <p ref={revealedTitle} tabIndex={-1} className={`font-serif text-[clamp(26px,4.3vw,43px)] leading-none font-bold focus-visible:outline-2 focus-visible:outline-offset-2 ${revealed ? 'motion-safe:animate-[card-rise_.55s_ease-out_both]' : ''}`}>19 April 2027</p>
           <p className="mt-1 text-sm font-semibold">Monday · Ambala Cantt</p>
@@ -307,17 +297,16 @@ function ScratchCard() {
         />
         {revealed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 motion-safe:animate-[foil-flash_.8s_ease-out_both] bg-[linear-gradient(110deg,transparent_30%,#fff9e9_50%,transparent_70%)] opacity-0" />}
       </div>
-      <div className="mt-3 h-[2px] overflow-hidden rounded-full bg-gold/20" aria-hidden="true">
-        <div className="h-full bg-gold transition-[width] duration-150" style={{ width: `${progress}%` }} />
+      <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-[#dcbc98]/50" aria-hidden="true">
+        <div className="h-full bg-[#9a4e3b] transition-[width] duration-150" style={{ width: `${progress}%` }} />
       </div>
-      <div className="mt-1 flex min-h-11 flex-wrap items-center justify-between gap-x-2 text-sm text-[#f2dbc9]">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-1 px-1 text-sm text-muted">
         <span>{revealed ? 'The date is yours!' : 'Use your finger or mouse'}</span>
-        {revealed ? <button onClick={saveDate} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-gold underline underline-offset-4"><Icon name="calendar" size={16} /> Save date</button>
-          : <button type="button" onClick={() => reveal(true)} className="min-h-11 cursor-pointer text-gold underline underline-offset-4 hover:text-paper">Tap to reveal</button>}
+        {revealed ? <button onClick={saveDate} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-wine underline underline-offset-4"><Icon name="calendar" size={16} /> Save date</button>
+          : <button type="button" onClick={() => reveal(true)} className="min-h-11 cursor-pointer font-semibold text-wine underline underline-offset-4">Tap to reveal</button>}
       </div>
       <p className="sr-only" role="status">{revealed ? 'Wedding date revealed: Monday, 19 April 2027, in Ambala Cantt.' : ''}</p>
     </div>
-    <p className={`${label} mt-5 flex items-center justify-center gap-2 text-gold`}><Flower size={16} /> An invitation from the Rehan family</p>
   </div>
 }
 
@@ -345,63 +334,73 @@ export default function App() {
     }
   }
   return (
-    <div id="invitation" className="min-h-screen bg-paper text-wine">
-      <header className="border-b border-gold/35 bg-[#420e13] text-paper">
-        <div className="mx-auto flex min-h-[61px] max-w-[1290px] items-center justify-between gap-3 px-5 sm:px-10">
-          <a href="#invitation" aria-label="Chahat and Ashish, invitation" className="flex min-h-11 items-center gap-2 font-serif text-[28px] leading-none sm:gap-3">
-            <span className="text-gold"><Flower /></span><span>C <i className="text-gold">&amp;</i> A</span>
-          </a>
-          <nav aria-label="Invitation navigation" className="flex items-center gap-5 sm:gap-9">
-            <a href="#invitation" className="hidden min-h-11 items-center text-sm font-semibold hover:underline sm:inline-flex">Invitation</a>
-            <a href="#celebrations" className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline">Celebrations</a>
-            <a href="#venue" className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline">Venue</a>
-          </nav>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,#f3dbcb,#e3c2ad)] text-wine sm:py-4">
+      <div id="invitation" className="mx-auto w-full max-w-[520px] bg-[#f8edda] shadow-[0_0_60px_#693b2d3d]">
       <main>
-        <EnvelopeCover />
-        <section id="wedding-date" aria-labelledby="couple" className="relative isolate scroll-mt-4 overflow-hidden border-b border-[#b88e63]/50 bg-[radial-gradient(ellipse_at_58%_26%,#fff7e6_0%,#f5e5cd_100%)] text-wine">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#f5cca01f_0.75px,transparent_0.75px)] bg-[size:9px_9px]" />
-          <Embroidery className="pointer-events-none absolute -top-48 -left-42 -z-10 w-[440px] text-bronze/18" />
-          <Embroidery className="pointer-events-none absolute -right-44 -bottom-40 -z-10 w-[490px] text-bronze/18" />
-          <div className="mx-auto grid min-h-[620px] max-w-[1230px] items-center gap-10 px-5 pt-13 pb-10 text-center md:grid-cols-2 md:gap-5 md:px-10 md:py-14">
-            <div className="mx-auto w-full max-w-[600px] motion-safe:animate-[card-rise_.7s_ease-out_both]">
-              <div className="mb-5 flex items-center justify-center gap-3 text-bronze"><span className="h-px w-9 bg-bronze/50" /><Flower size={22} /><span className="h-px w-9 bg-bronze/50" /></div>
-              <p className={`${label} text-bronze`}>From the bride’s family</p>
-              <h2 id="couple" className="mt-4 font-serif text-[clamp(52px,6.8vw,91px)] leading-[.85] tracking-[-.05em]">Save Our Date</h2>
-              <p className="mx-auto mt-6 max-w-[370px] text-[16px] leading-7 text-muted">Please join us as we celebrate the wedding of our daughter Chahat Rehan to Ashish Rajput.</p>
-              <a href="#celebrations" className={`${button} mt-6 bg-wine text-paper hover:bg-[#702038]`}>Explore the celebrations <Icon name="arrow" /></a>
+        <WeddingCover />
+        <div className="relative isolate bg-[radial-gradient(#97654725_.65px,transparent_.65px)] bg-[size:7px_7px] px-[11px]">
+          <Brocade className="absolute inset-y-0 left-0 !h-full w-[11px] border-y-0 border-r" />
+          <Brocade className="absolute inset-y-0 right-0 !h-full w-[11px] border-y-0 border-l" />
+          <section id="family-invitation" aria-labelledby="family-heading" className="relative isolate overflow-hidden px-5 py-14 text-center sm:px-8">
+            <FloralSpray id="family-left" className="pointer-events-none absolute -top-2 -left-1 -z-10 w-[98px] opacity-75" />
+            <FloralSpray id="family-right" className="pointer-events-none absolute -top-2 -right-1 -z-10 w-[98px] -scale-x-100 opacity-75" />
+            <div className="mb-3 flex justify-center text-bronze"><Flower size={31} /></div>
+            <p className={`${label} text-bronze`}>From the bride’s family</p>
+            <h2 id="family-heading" className="mt-3 font-serif text-5xl leading-[.9] font-semibold tracking-[-.04em]">You’re Invited</h2>
+            <p className="mx-auto mt-5 max-w-[290px] text-[15px] leading-relaxed text-muted">The Rehan family warmly invites you to celebrate the wedding of our daughter</p>
+            <p className="mt-5 font-serif text-[35px] leading-none font-semibold">Chahat Rehan <i className="mx-0.5 text-[.7em] text-bronze">&amp;</i> Ashish Rajput</p>
+            <nav aria-label="Wedding invitation sections" className="mt-6 flex flex-wrap justify-center gap-x-4 text-sm font-semibold text-wine">
+              <a href="#wedding-date" className="inline-flex min-h-11 items-center underline underline-offset-4">Save the date</a>
+              <a href="#celebrations" className="inline-flex min-h-11 items-center underline underline-offset-4">Celebrations</a>
+              <a href="#venue" className="inline-flex min-h-11 items-center underline underline-offset-4">Venue</a>
+            </nav>
+          </section>
+          <Brocade />
+          <section aria-labelledby="portraits-heading" className="relative isolate overflow-hidden px-5 pt-11 pb-12 text-center sm:px-8">
+            <p className={`${label} text-bronze`}>Bride &amp; Groom</p>
+            <h2 id="portraits-heading" className="mt-2 font-serif text-5xl leading-none font-semibold tracking-[-.045em]">Meet the Couple</h2>
+            <div className="mx-auto mt-8 grid max-w-[390px] grid-cols-2 items-start gap-4 sm:gap-7">
+              {portraits.map(person => <Portrait key={person.name} person={person} />)}
             </div>
-            <div className="w-full motion-safe:animate-[card-rise_.85s_.12s_ease-out_both]"><ScratchCard /></div>
-          </div>
-        </section>
+          </section>
+          <Brocade />
+          <section id="wedding-date" aria-labelledby="date-heading" className="scroll-mt-3 bg-[#f2e0c9]/65 px-4 py-11 text-center sm:px-8">
+            <div className="mb-3 flex justify-center text-bronze"><Flower size={24} /></div>
+            <p className={`${label} text-bronze`}>A little surprise</p>
+            <h2 id="date-heading" className="mt-2 font-serif text-5xl leading-none font-semibold tracking-[-.045em]">Save the Date</h2>
+            <p className="mx-auto mt-3 mb-5 max-w-[290px] text-[15px] leading-relaxed text-muted">Scratch the gold card to reveal our wedding date.</p>
+            <ScratchCard />
+            <Countdown />
+          </section>
+          <Brocade />
 
-        <section id="celebrations" aria-labelledby="celebrations-title" className="scroll-mt-4 px-5 pt-14 pb-20 sm:px-10 sm:pt-17">
+        <section id="celebrations" aria-labelledby="celebrations-title" className="scroll-mt-3 px-4 pt-12 pb-14 sm:px-8">
           <div className="mx-auto max-w-[1040px]">
             <div className="mb-10 text-center">
               <div className="mb-3 flex items-center justify-center gap-3 text-bronze"><span className="h-px w-7 bg-bronze/45" /><Flower size={19} /><span className="h-px w-7 bg-bronze/45" /></div>
               <p className={`${label} text-bronze`}>The wedding programme</p>
-              <h2 id="celebrations-title" className="mt-2 font-serif text-6xl leading-none tracking-[-.045em] sm:text-7xl">The Celebrations</h2>
-              <p className="mt-4 text-[15px] leading-6 text-muted">Four dates, eight gatherings, and so many reasons to come together.</p>
+              <h2 id="celebrations-title" className="mt-2 font-serif text-5xl leading-[.9] font-semibold tracking-[-.045em] sm:text-6xl">The Celebrations</h2>
+              <p className="mt-3 text-[15px] leading-6 text-muted">Four dates, eight gatherings. We’d love to see you there.</p>
             </div>
             <nav aria-label="Jump to a celebration date" className="mx-auto mb-9 flex flex-wrap justify-center gap-2">
               {chapters.map(({ day }) => <a key={day} href={`#april-${day}`} className="inline-flex min-h-11 items-center rounded-sm border border-line px-4 text-sm font-semibold hover:bg-[#f3e1d9]">{day} April</a>)}
             </nav>
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-7">
               {chapters.map(({ day, weekday, title, color, events }, index) => (
-                <article key={day} id={`april-${day}`} className="scroll-mt-5 rounded-sm border border-line p-5 transition-[border-color,box-shadow] hover:border-bronze/45 target:border-bronze target:shadow-[0_6px_28px_#551c3221] sm:p-7" style={{ backgroundColor: color }}>
-                  <div className="flex items-center gap-4 border-b border-wine/20 pb-4 sm:gap-6">
-                    <time dateTime={`2027-04-${day}`} className="flex min-w-13 flex-col items-center border-r border-wine/20 pr-4 text-bronze sm:pr-6">
+                <article key={day} id={`april-${day}`} className="relative scroll-mt-5 rounded-sm border border-[#b08757] px-3 pt-6 pb-5 shadow-[inset_0_0_0_4px_#e9c897,0_6px_15px_#6a36231d] transition-[border-color,box-shadow] target:border-bronze target:shadow-[0_6px_28px_#551c3221] sm:px-6" style={{ backgroundColor: color }}>
+                  <Brocade className="absolute -inset-x-1 -top-1 rounded-full" />
+                  <Brocade className="absolute -inset-x-1 -bottom-1 rounded-full" />
+                  <div className="flex items-center gap-3 border-b border-wine/20 pb-4 sm:gap-6">
+                    <time dateTime={`2027-04-${day}`} className="flex min-w-12 flex-col items-center border-r border-wine/20 pr-2 text-bronze sm:pr-5">
                       <span className="font-serif text-[49px] leading-[.85]">{day}</span><span className={`${label} mt-2`}>Apr</span>
                     </time>
                     <div>
                       <p className={`${label} text-bronze`}>Chapter 0{index+1} <span className="mx-0.5">·</span> {weekday}</p>
-                      <h3 className="mt-1 font-serif text-[34px] leading-[.95] tracking-[-.025em] sm:text-[39px]">{title}</h3>
+                      <h3 className="mt-1 font-serif text-[31px] leading-[.95] tracking-[-.025em] sm:text-[38px]">{title}</h3>
                     </div>
                   </div>
                   <ul className="divide-y divide-wine/15">
-                    {events.map(event => <li key={event.ritual} className="grid grid-cols-[78px_1fr] items-start gap-3 pt-4 pb-3">
+                    {events.map(event => <li key={event.ritual} className="grid grid-cols-[63px_1fr] items-start gap-2 pt-4 pb-3 sm:grid-cols-[78px_1fr]">
                       <time dateTime={event.dateTime} className="pt-1 text-sm font-semibold text-bronze">{event.time}</time>
                       <div><h4 className="font-serif text-[26px] leading-none font-semibold">{event.name}</h4><p className="mt-1 text-sm text-muted">{event.ritual}</p></div>
                     </li>)}
@@ -411,20 +410,23 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section id="venue" aria-labelledby="venue-title" className="scroll-mt-4 border-t border-line bg-[#f1e0d7] px-5 py-12 sm:px-10">
-          <div className="mx-auto grid max-w-[1040px] items-center gap-8 text-center md:grid-cols-[1fr_.72fr] md:gap-12">
+        <Brocade />
+        <section id="venue" aria-labelledby="venue-title" className="scroll-mt-3 bg-[#f3e3cd] px-5 py-11 sm:px-8">
+          <div className="mx-auto grid items-center gap-7 text-center">
             <div>
               <div className="mb-3 flex justify-center text-bronze"><Flower size={26} /></div>
               <p className={`${label} text-bronze`}>The venue</p>
-              <h2 id="venue-title" className="mt-2 font-serif text-[clamp(46px,6vw,76px)] leading-[.93] tracking-[-.045em]">Marivila Rajendra</h2>
+              <h2 id="venue-title" className="mt-2 font-serif text-[clamp(42px,8vw,57px)] leading-[.93] font-semibold tracking-[-.045em]">Marivila Rajendra</h2>
               <p className="mt-3 text-[17px] text-muted">Ambala Cantt</p>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={`${button} mt-6 bg-wine text-paper hover:bg-[#6f233f]`} aria-label="Find Marivila Rajendra on Google Maps (opens in a new tab)">Find on Google Maps <Icon name="arrow" /></a>
             </div>
-            <div className="mx-auto w-full max-w-[300px]"><InvitationArt /></div>
+            <div className="mx-auto w-full max-w-[190px]"><InvitationArt /></div>
           </div>
         </section>
+        <Brocade />
+        </div>
       </main>
-      <footer className="border-t border-gold bg-[#300d20] px-5 py-14 text-center text-paper">
+      <footer className="border-t border-gold bg-[#542032] px-5 py-12 text-center text-paper">
         <div className="mb-3 flex justify-center text-[#e4c28b]"><Flower size={28} /></div>
         <p className={`${label} text-[#e4c28b]`}>With love</p>
         <p className="mt-2 font-serif text-5xl">The Rehan Family</p>
@@ -435,6 +437,7 @@ export default function App() {
         </div>
         <p role="status" className="mt-2 min-h-5 text-sm">{shareStatus}</p>
       </footer>
+      </div>
     </div>
   )
 }
