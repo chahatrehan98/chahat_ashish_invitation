@@ -4,11 +4,27 @@
 @theme {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'DM Sans', sans-serif;
-  --color-paper: #f8f3e8;
-  --color-forest: #193e35;
-  --color-bronze: #79552f;
-  --color-muted: #4f5d51;
-  --color-line: #d9cbb2;
+  --color-paper: #fff3e7;
+  --color-wine: #48162b;
+  --color-gold: #efc88f;
+  --color-bronze: #794432;
+  --color-muted: #64464b;
+  --color-line: #d9bcb0;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes embroider-turn {
+  from { transform: rotate(-14deg) scale(.95); }
+  to { transform: rotate(0) scale(1); }
+}
+
+@keyframes foil-flash {
+  from { opacity: .85; transform: translateX(-75%); }
+  to { opacity: 0; transform: translateX(75%); }
 }
 
 @layer base {
