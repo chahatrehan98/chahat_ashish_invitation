@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 const chapters = [
   { day: '11', weekday: 'Sunday', title: 'The Prelude', color: '#f8e9db', events: [
-    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'Threads of Tradition', ritual: 'Bengal Ceremony' },
+    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'Threads of Tradition', ritual: 'Bangle Ceremony' },
     { time: '4:00 PM', dateTime: '2027-04-11T16:00', name: 'Songs of Blessing', ritual: 'Kirtan' },
   ] },
   { day: '17', weekday: 'Saturday', title: 'An Evening in Rhythm', color: '#f4e3e1', events: [
@@ -11,7 +11,7 @@ const chapters = [
   { day: '18', weekday: 'Sunday', title: 'In Full Bloom', color: '#f4e5dc', events: [
     { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Love, Etched in Henna', ritual: 'Mehendi' },
     { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'To the Beat of Our Hearts', ritual: 'Dholki Night' },
-    { time: '9:00 PM', dateTime: '2027-04-18T21:00', name: 'A Touch of Gold', ritual: 'Haldi' },
+    { time: null, dateTime: '2027-04-18T21:00', name: 'A Touch of Gold', ritual: 'Haldi' },
   ] },
   { day: '19', weekday: 'Monday', title: 'The Wedding Day', color: '#eee0e5', events: [
     { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'Bangles & Blessings', ritual: 'Chooda Ceremony' },
@@ -170,8 +170,8 @@ function WeddingCover() {
 }
 
 const portraits: { name: string; role: string; initial: string; src?: string }[] = [
-  { name: 'Chahat Rehan', role: 'The Bride', initial: 'C' },
-  { name: 'Ashish Rajput', role: 'The Groom', initial: 'A' },
+  { name: 'Chahat Rehan', role: 'The Bride', initial: 'C', src: '/chahat-rehan.webp' },
+  { name: 'Ashish Rajput', role: 'The Groom', initial: 'A', src: '/ashish-rajput.webp' },
 ]
 
 function Portrait({ person }: { person: (typeof portraits)[number] }) {
@@ -401,7 +401,7 @@ export default function App() {
                   </div>
                   <ul className="divide-y divide-wine/15">
                     {events.map(event => <li key={event.ritual} className="grid grid-cols-[63px_1fr] items-start gap-2 pt-4 pb-3 sm:grid-cols-[78px_1fr]">
-                      <time dateTime={event.dateTime} className="pt-1 text-sm font-semibold text-bronze">{event.time}</time>
+                      <time dateTime={event.dateTime} className="pt-1 text-sm font-semibold text-bronze">{event.time ?? <br />}</time>
                       <div><h4 className="font-serif text-[26px] leading-none font-semibold">{event.name}</h4><p className="mt-1 text-sm text-muted">{event.ritual}</p></div>
                     </li>)}
                   </ul>
