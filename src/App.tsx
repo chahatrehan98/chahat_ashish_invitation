@@ -283,7 +283,14 @@ function ScratchCard() {
           <p ref={revealedTitle} tabIndex={-1} className={`font-serif text-[clamp(26px,4.3vw,43px)] leading-none font-bold focus-visible:outline-2 focus-visible:outline-offset-2 ${revealed ? 'motion-safe:animate-[card-rise_.55s_ease-out_both]' : ''}`}>19 April 2027</p>
           <p className="mt-1 text-sm font-semibold">Monday · Ambala Cantt</p>
         </div>
-        <canvas ref={canvas} width={foilWidth} height={foilHeight} aria-hidden="true"
+        <canvas ref={canvas} width={foilWidth} height={foilHeight} aria-hidden={revealed}
+          role="button" tabIndex={revealed ? -1 : 0} aria-label="Reveal the wedding date"
+          onKeyDown={event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              reveal(true)
+            }
+          }}
           className={`absolute inset-0 h-full w-full touch-none transition-opacity duration-700 ${revealed ? 'pointer-events-none opacity-0' : 'cursor-crosshair'}`}
           onPointerDown={event => {
             if (!event.isPrimary || event.button !== 0) return
@@ -301,9 +308,8 @@ function ScratchCard() {
         <div className="h-full bg-[#9a4e3b] transition-[width] duration-150" style={{ width: `${progress}%` }} />
       </div>
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-1 px-1 text-sm text-muted">
-        <span>{revealed ? 'The date is yours!' : 'Use your finger or mouse'}</span>
-        {revealed ? <button onClick={saveDate} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-wine underline underline-offset-4"><Icon name="calendar" size={16} /> Save date</button>
-          : <button type="button" onClick={() => reveal(true)} className="min-h-11 cursor-pointer font-semibold text-wine underline underline-offset-4">Tap to reveal</button>}
+        <span>{revealed ? 'The date is yours!' : 'Use your finger to reveal'}</span>
+        {revealed && <button onClick={saveDate} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-wine underline underline-offset-4"><Icon name="calendar" size={16} /> Save date</button>}
       </div>
       <p className="sr-only" role="status">{revealed ? 'Wedding date revealed: Monday, 19 April 2027, in Ambala Cantt.' : ''}</p>
     </div>
@@ -348,12 +354,7 @@ export default function App() {
             <p className={`${label} text-bronze`}>From the bride’s family</p>
             <h2 id="family-heading" className="mt-3 font-serif text-5xl leading-[.9] font-semibold tracking-[-.04em]">You’re Invited</h2>
             <p className="mx-auto mt-5 max-w-[290px] text-[15px] leading-relaxed text-muted">The Rehan family warmly invites you to celebrate the wedding of our daughter</p>
-            <p className="mt-5 font-serif text-[35px] leading-none font-semibold">Chahat Rehan <i className="mx-0.5 text-[.7em] text-bronze">&amp;</i> Ashish Rajput</p>
-            <nav aria-label="Wedding invitation sections" className="mt-6 flex flex-wrap justify-center gap-x-4 text-sm font-semibold text-wine">
-              <a href="#wedding-date" className="inline-flex min-h-11 items-center underline underline-offset-4">Save the date</a>
-              <a href="#celebrations" className="inline-flex min-h-11 items-center underline underline-offset-4">Celebrations</a>
-              <a href="#venue" className="inline-flex min-h-11 items-center underline underline-offset-4">Venue</a>
-            </nav>
+            <p className="mt-5 font-serif text-[35px] leading-none font-semibold">Chahat Rehan <span className="mx-0.5 text-[.7em] text-bronze fg-inline-italic italic">&amp;</span> Ashish Rajput</p>
           </section>
           <Brocade />
           <section aria-labelledby="portraits-heading" className="relative isolate overflow-hidden px-5 pt-11 pb-12 text-center sm:px-8">
