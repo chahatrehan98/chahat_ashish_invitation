@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A personalized wedding invitation site for Ashish Rajput and Chahat Rehan, sharing celebration dates, event details, and schedules with guests.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
