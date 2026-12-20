@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 const celebrationDays = [
-  { day: '11', weekday: 'Sunday', title: 'Let’s Begin with Blessings', color: '#f8e9db', events: [
-    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'A Little Clink of Joy', ritual: 'Bangle Ceremony' },
-    { time: '4:00 PM', dateTime: '2027-04-11T16:00', name: 'Come Sing with Us', ritual: 'Kirtan' },
+  { day: '11', weekday: 'Sunday', title: '', color: '#f8e9db', events: [
+    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'Little Bangles, Big Blessings', ritual: 'Bangle Ceremony' },
+    { time: '4:00 PM', dateTime: '2027-04-11T16:00', name: '', ritual: 'Kirtan' },
   ] },
-  { day: '17', weekday: 'Saturday', title: 'See You on the Dance Floor', color: '#f4e3e1', events: [
-    { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: 'The Family Dance-Off', ritual: 'Sangeet' },
+  { day: '17', weekday: 'Saturday', title: 'An Evening of Music & Masti', color: '#f4e3e1', events: [
+    { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: '', ritual: 'Sangeet' },
   ] },
-  { day: '18', weekday: 'Sunday', title: 'Come Make a Little Mess', color: '#f4e5dc', events: [
+  { day: '18', weekday: 'Sunday', title: 'A Day Dipped in Love & Colours', color: '#f4e5dc', events: [
     { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Henna Hands & Family Tales', ritual: 'Mehendi' },
     { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'Pull Up a Seat by the Dholki', ritual: 'Dholki Night' },
     { time: null, dateTime: '2027-04-18T21:00', name: 'Help Us Paint the Day Yellow', ritual: 'Haldi' },
   ] },
-  { day: '19', weekday: 'Monday', title: 'Be There for Our Big Day', color: '#eee0e5', events: [
+  { day: '19', weekday: 'Monday', title: 'Forever Starts Here', color: '#eee0e5', events: [
     { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'A Morning for the Bride', ritual: 'Chooda Ceremony' },
     { time: '10:00 PM', dateTime: '2027-04-19T22:00', name: 'Watch Us Say Forever', ritual: 'Wedding Ceremony' },
   ] },
@@ -417,7 +417,7 @@ export default function App() {
             <div>
               <div className="mb-3 flex justify-center text-bronze"><Flower size={26} /></div>
               <p className={`${label} text-bronze`}>The venue</p>
-              <h2 id="venue-title" className="mt-2 font-serif text-[clamp(42px,8vw,57px)] leading-[.93] font-semibold tracking-[-.045em]">Marivila Rajendra</h2>
+              <h2 id="venue-title" className="mt-2 font-serif text-[clamp(42px,8vw,57px)] leading-[.93] font-semibold tracking-[-.045em]">Regenta Marrievilla</h2>
               <p className="mt-3 text-[17px] text-muted">Ambala Cantt</p>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={`${button} mt-6 bg-wine text-paper hover:bg-[#6f233f]`} aria-label="Find Marivila Rajendra on Google Maps (opens in a new tab)">Find on Google Maps <Icon name="arrow" /></a>
             </div>
