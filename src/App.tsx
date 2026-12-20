@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
-const chapters = [
-  { day: '11', weekday: 'Sunday', title: 'The Prelude', color: '#f8e9db', events: [
-    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'Threads of Tradition', ritual: 'Bangle Ceremony' },
-    { time: '4:00 PM', dateTime: '2027-04-11T16:00', name: 'Songs of Blessing', ritual: 'Kirtan' },
+const celebrationDays = [
+  { day: '11', weekday: 'Sunday', title: 'Let’s Begin with Blessings', color: '#f8e9db', events: [
+    { time: '1:00 PM', dateTime: '2027-04-11T13:00', name: 'A Little Clink of Joy', ritual: 'Bangle Ceremony' },
+    { time: '4:00 PM', dateTime: '2027-04-11T16:00', name: 'Come Sing with Us', ritual: 'Kirtan' },
   ] },
-  { day: '17', weekday: 'Saturday', title: 'An Evening in Rhythm', color: '#f4e3e1', events: [
-    { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: 'A Little Moonlight & Music', ritual: 'Sangeet' },
+  { day: '17', weekday: 'Saturday', title: 'See You on the Dance Floor', color: '#f4e3e1', events: [
+    { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: 'The Family Dance-Off', ritual: 'Sangeet' },
   ] },
-  { day: '18', weekday: 'Sunday', title: 'In Full Bloom', color: '#f4e5dc', events: [
-    { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Love, Etched in Henna', ritual: 'Mehendi' },
-    { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'To the Beat of Our Hearts', ritual: 'Dholki Night' },
-    { time: null, dateTime: '2027-04-18T21:00', name: 'A Touch of Gold', ritual: 'Haldi' },
+  { day: '18', weekday: 'Sunday', title: 'Come Make a Little Mess', color: '#f4e5dc', events: [
+    { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Henna Hands & Family Tales', ritual: 'Mehendi' },
+    { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'Pull Up a Seat by the Dholki', ritual: 'Dholki Night' },
+    { time: null, dateTime: '2027-04-18T21:00', name: 'Help Us Paint the Day Yellow', ritual: 'Haldi' },
   ] },
-  { day: '19', weekday: 'Monday', title: 'The Wedding Day', color: '#eee0e5', events: [
-    { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'Bangles & Blessings', ritual: 'Chooda Ceremony' },
-    { time: '10:00 PM', dateTime: '2027-04-19T22:00', name: 'The Promise of Forever', ritual: 'Wedding Ceremony' },
+  { day: '19', weekday: 'Monday', title: 'Be There for Our Big Day', color: '#eee0e5', events: [
+    { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'A Morning for the Bride', ritual: 'Chooda Ceremony' },
+    { time: '10:00 PM', dateTime: '2027-04-19T22:00', name: 'Watch Us Say Forever', ritual: 'Wedding Ceremony' },
   ] },
 ]
 
@@ -313,6 +313,7 @@ function ScratchCard() {
       </div>
       <p className="sr-only" role="status">{revealed ? 'Wedding date revealed: Monday, 19 April 2027, in Ambala Cantt.' : ''}</p>
     </div>
+    {revealed && <Countdown />}
   </div>
 }
 
@@ -371,7 +372,6 @@ export default function App() {
             <h2 id="date-heading" className="mt-2 font-serif text-5xl leading-none font-semibold tracking-[-.045em]">Save the Date</h2>
             <p className="mx-auto mt-3 mb-5 max-w-[290px] text-[15px] leading-relaxed text-muted">Scratch the gold card to reveal our wedding date.</p>
             <ScratchCard />
-            <Countdown />
           </section>
           <Brocade />
 
@@ -381,13 +381,13 @@ export default function App() {
               <div className="mb-3 flex items-center justify-center gap-3 text-bronze"><span className="h-px w-7 bg-bronze/45" /><Flower size={19} /><span className="h-px w-7 bg-bronze/45" /></div>
               <p className={`${label} text-bronze`}>The wedding programme</p>
               <h2 id="celebrations-title" className="mt-2 font-serif text-5xl leading-[.9] font-semibold tracking-[-.045em] sm:text-6xl">The Celebrations</h2>
-              <p className="mt-3 text-[15px] leading-6 text-muted">Four dates, eight gatherings. We’d love to see you there.</p>
+              <p className="mt-3 text-[15px] leading-6 text-muted">Warm up your singing voice and bring your best dance moves. It won’t feel like a family wedding without you!</p>
             </div>
             <nav aria-label="Jump to a celebration date" className="mx-auto mb-9 flex flex-wrap justify-center gap-2">
-              {chapters.map(({ day }) => <a key={day} href={`#april-${day}`} className="inline-flex min-h-11 items-center rounded-sm border border-line px-4 text-sm font-semibold hover:bg-[#f3e1d9]">{day} April</a>)}
+              {celebrationDays.map(({ day }) => <a key={day} href={`#april-${day}`} className="inline-flex min-h-11 items-center rounded-sm border border-line px-4 text-sm font-semibold hover:bg-[#f3e1d9]">{day} April</a>)}
             </nav>
             <div className="grid gap-7">
-              {chapters.map(({ day, weekday, title, color, events }, index) => (
+              {celebrationDays.map(({ day, weekday, title, color, events }) => (
                 <article key={day} id={`april-${day}`} className="relative scroll-mt-5 rounded-sm border border-[#b08757] px-3 pt-6 pb-5 shadow-[inset_0_0_0_4px_#e9c897,0_6px_15px_#6a36231d] transition-[border-color,box-shadow] target:border-bronze target:shadow-[0_6px_28px_#551c3221] sm:px-6" style={{ backgroundColor: color }}>
                   <Brocade className="absolute -inset-x-1 -top-1 rounded-full" />
                   <Brocade className="absolute -inset-x-1 -bottom-1 rounded-full" />
@@ -396,7 +396,7 @@ export default function App() {
                       <span className="font-serif text-[49px] leading-[.85]">{day}</span><span className={`${label} mt-2`}>Apr</span>
                     </time>
                     <div>
-                      <p className={`${label} text-bronze`}>Chapter 0{index+1} <span className="mx-0.5">·</span> {weekday}</p>
+                      <p className={`${label} text-bronze`}>{weekday}</p>
                       <h3 className="mt-1 font-serif text-[31px] leading-[.95] tracking-[-.025em] sm:text-[38px]">{title}</h3>
                     </div>
                   </div>
