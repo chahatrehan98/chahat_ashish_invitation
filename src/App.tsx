@@ -9,9 +9,9 @@ const celebrationDays = [
     { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: '', ritual: 'Sangeet' },
   ] },
   { day: '18', weekday: 'Sunday', title: 'A Day Dipped in Love & Colours', color: '#f4e5dc', events: [
+    { time: '9:00 AM', dateTime: '2027-04-18T09:00', name: 'Help Us Paint the Day Yellow', ritual: 'Haldi' },
     { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Henna Hands & Family Tales', ritual: 'Mehendi' },
     { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'Pull Up a Seat by the Dholki', ritual: 'Dholki Night' },
-    { time: null, dateTime: '2027-04-18T21:00', name: 'Help Us Paint the Day Yellow', ritual: 'Haldi' },
   ] },
   { day: '19', weekday: 'Monday', title: 'Forever Starts Here', color: '#eee0e5', events: [
     { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'A Morning for the Bride', ritual: 'Chooda Ceremony' },
