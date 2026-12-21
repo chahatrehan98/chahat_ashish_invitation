@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 
 const celebrationDays = [
   { day: '11', weekday: 'Sunday', title: '', color: '#f8e9db', events: [
@@ -137,16 +138,18 @@ function WeddingCover() {
 
   return (
     <section aria-label="Wedding invitation cover" className="relative isolate h-[100svh] min-h-[540px] overflow-hidden bg-[#efbea8] text-center sm:h-[min(980px,calc(100svh-32px))] sm:min-h-[700px]">
-      <img src="/wedding-pavilion.webp" width="864" height="1536" alt="" className="absolute inset-0 size-full object-cover" />
+      <img src="/wedding-pavilion.webp" width="864" height="1536" alt="" className={`absolute inset-0 size-full object-cover ${opened ? 'motion-safe:animate-[pavilion-reveal_2.7s_cubic-bezier(.16,1,.3,1)_both]' : ''}`} />
       <div className="absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b from-[#fff0df]/80 via-[#fff0df]/55 to-transparent" />
       {opened && <>
-        <div className="absolute inset-x-8 top-[7%] grid justify-items-center motion-safe:animate-[card-rise_.8s_.65s_ease-out_both]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[11] hidden bg-[radial-gradient(ellipse_at_center,#fff1cc_0%,#ffdb8860_26%,transparent_70%)] opacity-0 motion-safe:block motion-safe:animate-[door-light_1.5s_.21s_ease-out_both]" />
+        <div className="absolute inset-x-8 top-[7%] grid justify-items-center motion-safe:animate-[cover-letter_1.3s_.8s_cubic-bezier(.16,1,.3,1)_both]">
           <Flower size={29} />
           <p className={`${label} mt-2`}>The wedding invitation of</p>
           <h1 ref={letter} tabIndex={-1} className="mt-4 font-serif text-[clamp(38px,9vw,62px)] leading-[.85] font-semibold tracking-[-.045em] focus-visible:outline-2">Chahat Rehan <i className="my-2 block text-[.54em] text-bronze">&amp;</i> Ashish Rajput</h1>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {[[17,21],[25,42],[76,13],[86,39],[67,74],[9,52],[92,53],[35,15]].map(([x,y], i) => <span key={i} className="absolute h-2.5 w-1.5 rounded-[70%_25%] bg-[#ab514d] opacity-70 motion-safe:animate-[petal-drift_3.8s_ease-out_both]" style={{ left: `${x}%`, top: `${y}%`, rotate: `${i*32}deg`, animationDelay: `${i * .17}s` }} />)}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[12] hidden motion-safe:block">
+          {Array.from({ length: 26 }, (_, i) => <span key={i} className={`absolute -top-6 rounded-[75%_24%] opacity-0 motion-safe:animate-[petal-drift_3.2s_ease-in-out_both] ${['bg-[#cc7683]', 'bg-[#f7cc8a]', 'bg-[#a74460]'][i % 3]}`}
+            style={{ left: `${(i * 37 + 7) % 101}%`, width: `${5 + i % 7}px`, height: `${8 + i % 9}px`, '--drift': `${i % 2 ? -46 : 46}px`, animationDelay: `${440 + (i * 67) % 1200}ms` } as CSSProperties} />)}
         </div>
       </>}
       {(['left', 'right'] as const).map(side => (
@@ -212,15 +215,17 @@ const foilWidth = 560
 const foilHeight = 146
 const brush = 38
 
-function RevealPetals() {
-  return <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden motion-safe:block">
-    {Array.from({ length: 22 }, (_, i) => (
-      <span key={i} className="absolute top-1/2 left-1/2" style={{ rotate: `${i * 360 / 22}deg` }}>
-        <span className={`block h-2.5 w-1.5 rounded-[80%_18%_72%_24%] opacity-0 motion-safe:animate-[reveal-petal_1.1s_cubic-bezier(.12,.6,.27,1)_both] ${['bg-[#bf536b]', 'bg-[#a96925]', 'bg-[#e2a18c]'][i % 3]}`}
-          style={{ translate: `0 -${52 + (i * 19) % 72}px`, animationDelay: `${120 + (i % 5) * 43}ms` }} />
+function RevealPetals({ origin }: { origin: { x: number; y: number } }) {
+  return createPortal(<div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden motion-safe:block">
+    <span className="absolute size-[min(105vw,700px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f7bb65] opacity-0 motion-safe:animate-[reveal-ring_1.2s_ease-out_both]" style={{ left: origin.x, top: origin.y }} />
+    {Array.from({ length: 42 }, (_, i) => {
+      const angle = i * 2.399963
+      const distance = 0.4 + (i * 19 % 47) / 52
+      return <span key={i} className={`absolute opacity-0 shadow-[0_0_7px_#f3b86b88] motion-safe:animate-[reveal-petal_1.75s_cubic-bezier(.13,.65,.26,1)_both] ${i % 3 ? 'rounded-[80%_18%_72%_24%]' : 'rounded-[1px]'} ${['bg-[#be526d]', 'bg-[#ca832c]', 'bg-[#ec9e8e]', 'bg-[#f5c46f]'][i % 4]}`}
+        style={{ left: origin.x, top: origin.y, width: `${6 + i % 7}px`, height: `${9 + i % 8}px`, '--burst-x': `${Math.cos(angle) * distance * 62}vmin`, '--burst-y': `${Math.sin(angle) * distance * 74}vmin`, '--burst-turn': `${i % 2 ? 335 : -290}deg`, animationDelay: `${(i % 7) * 34}ms` } as CSSProperties}>
       </span>
-    ))}
-  </div>
+    })}
+  </div>, document.body)
 }
 
 function ScratchCard() {
@@ -230,6 +235,13 @@ function ScratchCard() {
   const revealedTitle = useRef<HTMLParagraphElement>(null)
   const [progress, setProgress] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  const [burstOrigin, setBurstOrigin] = useState<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    if (!burstOrigin) return
+    const timer = window.setTimeout(() => setBurstOrigin(null), 2200)
+    return () => window.clearTimeout(timer)
+  }, [burstOrigin])
 
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
@@ -251,6 +263,11 @@ function ScratchCard() {
   }, [])
 
   function reveal(focusTitle = false) {
+    if (revealed) return
+    const foil = canvas.current?.getBoundingClientRect()
+    if (foil && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setBurstOrigin({ x: foil.left + foil.width / 2, y: foil.top + foil.height / 2 })
+    }
     gesture.current = null
     setProgress(100)
     setRevealed(true)
@@ -315,7 +332,6 @@ function ScratchCard() {
           onPointerCancel={() => { gesture.current = null }}
         />
         {revealed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 motion-safe:animate-[foil-flash_.8s_ease-out_both] bg-[linear-gradient(110deg,transparent_30%,#fff9e9_50%,transparent_70%)] opacity-0" />}
-        {revealed && <RevealPetals />}
       </div>
       <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-[#dcbc98]/50" aria-hidden="true">
         <div className="h-full bg-[#9a4e3b] transition-[width] duration-150" style={{ width: `${progress}%` }} />
@@ -327,6 +343,7 @@ function ScratchCard() {
       <p className="sr-only" role="status">{revealed ? 'Wedding date revealed: Monday, 19 April 2027, in Ambala Cantt.' : ''}</p>
     </div>
     {revealed && <div className="motion-safe:animate-[card-rise_.65s_ease-out_both]"><Countdown /></div>}
+    {burstOrigin && <RevealPetals origin={burstOrigin} />}
   </div>
 }
 
@@ -352,23 +369,25 @@ export default function App() {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const target = entry.target
-        if (entry.intersectionRatio < .12) {
+        if (!entry.isIntersecting) {
           shown.delete(target)
           continue
         }
-        if (shown.has(target)) continue
+        if (entry.intersectionRatio < .16 || shown.has(target)) continue
         shown.add(target)
         if (reducedMotion.matches || typeof target.animate !== 'function') continue
         animations.get(target)?.cancel()
-        const animation = target.animate(
-          [{ opacity: .72, filter: 'brightness(1.055)' }, { opacity: 1, filter: 'brightness(1)' }],
-          { duration: 540, easing: 'cubic-bezier(.2,.7,.3,1)' },
-        )
+        const from = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0) ? -1 : 1
+        const distance = target.matches('article') ? 48 : 34
+        const animation = target.animate([
+          { opacity: .52, transform: `translateY(${distance * from}px) scale(.956)` },
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+        ], { duration: 850, easing: 'cubic-bezier(.16,1,.3,1)' })
         animations.set(target, animation)
         animation.onfinish = () => { if (animations.get(target) === animation) animations.delete(target) }
       }
-    }, { threshold: .12 })
-    invitation.current.querySelectorAll('section:not(#celebrations), #celebrations [data-scroll-motion], #celebrations article, footer').forEach(node => observer.observe(node))
+    }, { threshold: [0, .16] })
+    invitation.current.querySelectorAll('section:not(#celebrations):not([aria-label="Wedding invitation cover"]), #celebrations [data-scroll-motion], #celebrations article, footer').forEach(node => observer.observe(node))
     function cancelMotion() {
       if (!reducedMotion.matches) return
       animations.forEach(animation => animation.cancel())

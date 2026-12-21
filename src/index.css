@@ -19,9 +19,26 @@
 }
 
 @keyframes petal-drift {
-  from { transform: translate(-8px, -26px) rotate(-22deg); opacity: 0; }
-  35% { opacity: .78; }
-  to { transform: translate(14px, 16px) rotate(27deg); }
+  from { transform: translateY(-15px) rotate(-30deg); opacity: 0; }
+  20% { opacity: .9; }
+  65% { transform: translate(var(--drift), 56svh) rotate(240deg); opacity: .85; }
+  to { transform: translate(0, 102svh) rotate(490deg); opacity: 0; }
+}
+
+@keyframes pavilion-reveal {
+  from { transform: scale(1.22); filter: brightness(.78) saturate(.87); }
+  to { transform: scale(1); filter: brightness(1) saturate(1); }
+}
+
+@keyframes cover-letter {
+  from { opacity: 0; transform: translateY(36px) scale(.92); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes door-light {
+  0% { opacity: 0; transform: scaleX(.06); }
+  36% { opacity: .73; }
+  to { opacity: 0; transform: scaleX(1.75); }
 }
 
 @keyframes foil-flash {
@@ -30,10 +47,15 @@
 }
 
 @keyframes reveal-petal {
-  0% { opacity: 0; transform: translateY(80px) rotate(-25deg) scale(.2); }
-  24% { opacity: 1; }
-  58% { opacity: .85; }
-  100% { opacity: 0; transform: translate(12px, -15px) rotate(105deg) scale(.8); }
+  0% { opacity: 0; transform: scale(.2); }
+  16% { opacity: 1; }
+  72% { opacity: .85; }
+  100% { opacity: 0; transform: translate(var(--burst-x), calc(var(--burst-y) + 64px)) rotate(var(--burst-turn)) scale(.55); }
+}
+
+@keyframes reveal-ring {
+  0% { opacity: .9; transform: scale(.12); }
+  100% { opacity: 0; transform: scale(1.3); }
 }
 
 @layer base {
