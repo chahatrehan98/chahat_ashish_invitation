@@ -29,6 +29,13 @@
   to { opacity: 0; transform: translateX(75%); }
 }
 
+@keyframes reveal-petal {
+  0% { opacity: 0; transform: translateY(80px) rotate(-25deg) scale(.2); }
+  24% { opacity: 1; }
+  58% { opacity: .85; }
+  100% { opacity: 0; transform: translate(12px, -15px) rotate(105deg) scale(.8); }
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;

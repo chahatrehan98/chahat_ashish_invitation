@@ -9,13 +9,13 @@ const celebrationDays = [
     { time: '7:00 PM', dateTime: '2027-04-17T19:00', name: '', ritual: 'Sangeet' },
   ] },
   { day: '18', weekday: 'Sunday', title: 'A Day Dipped in Love & Colours', color: '#f4e5dc', events: [
-    { time: '9:00 AM', dateTime: '2027-04-18T09:00', name: 'Help Us Paint the Day Yellow', ritual: 'Haldi' },
-    { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Henna Hands & Family Tales', ritual: 'Mehendi' },
-    { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'Pull Up a Seat by the Dholki', ritual: 'Dholki Night' },
+    { time: '9:00 AM', dateTime: '2027-04-18T09:00', name: 'Hues of Sunshine', ritual: 'Haldi' },
+    { time: '12:00 PM', dateTime: '2027-04-18T12:00', name: 'Ishq Da Rang', ritual: 'Mehendi' },
+    { time: '8:00 PM', dateTime: '2027-04-18T20:00', name: 'Dhol Te Desi Boliyan', ritual: 'Dholki Night' },
   ] },
   { day: '19', weekday: 'Monday', title: 'Forever Starts Here', color: '#eee0e5', events: [
     { time: '9:00 AM', dateTime: '2027-04-19T09:00', name: 'A Morning for the Bride', ritual: 'Chooda Ceremony' },
-    { time: '10:00 PM', dateTime: '2027-04-19T22:00', name: 'Watch Us Say Forever', ritual: 'Wedding Ceremony' },
+    { time: '7:00 PM', dateTime: '2027-04-19T19:00', name: 'Circle of Promises', ritual: 'Wedding Ceremony' },
   ] },
 ]
 
@@ -23,6 +23,7 @@ const label = 'font-sans text-[12px] font-semibold uppercase tracking-[.23em]'
 const button = 'inline-flex min-h-12 items-center justify-center gap-3 rounded-sm px-6 text-sm font-semibold transition-colors'
 const venue = 'Marivila Rajendra, Ambala Cantt'
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`
+const weddingHashtag = '#AshiKiChahPuriHui'
 
 function Icon({ name, size = 18 }: { name: 'arrow' | 'calendar' | 'down' | 'check' | 'link'; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -211,6 +212,17 @@ const foilWidth = 560
 const foilHeight = 146
 const brush = 38
 
+function RevealPetals() {
+  return <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden motion-safe:block">
+    {Array.from({ length: 22 }, (_, i) => (
+      <span key={i} className="absolute top-1/2 left-1/2" style={{ rotate: `${i * 360 / 22}deg` }}>
+        <span className={`block h-2.5 w-1.5 rounded-[80%_18%_72%_24%] opacity-0 motion-safe:animate-[reveal-petal_1.1s_cubic-bezier(.12,.6,.27,1)_both] ${['bg-[#bf536b]', 'bg-[#a96925]', 'bg-[#e2a18c]'][i % 3]}`}
+          style={{ translate: `0 -${52 + (i * 19) % 72}px`, animationDelay: `${120 + (i % 5) * 43}ms` }} />
+      </span>
+    ))}
+  </div>
+}
+
 function ScratchCard() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null)
@@ -303,6 +315,7 @@ function ScratchCard() {
           onPointerCancel={() => { gesture.current = null }}
         />
         {revealed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 motion-safe:animate-[foil-flash_.8s_ease-out_both] bg-[linear-gradient(110deg,transparent_30%,#fff9e9_50%,transparent_70%)] opacity-0" />}
+        {revealed && <RevealPetals />}
       </div>
       <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-[#dcbc98]/50" aria-hidden="true">
         <div className="h-full bg-[#9a4e3b] transition-[width] duration-150" style={{ width: `${progress}%` }} />
@@ -313,7 +326,7 @@ function ScratchCard() {
       </div>
       <p className="sr-only" role="status">{revealed ? 'Wedding date revealed: Monday, 19 April 2027, in Ambala Cantt.' : ''}</p>
     </div>
-    {revealed && <Countdown />}
+    {revealed && <div className="motion-safe:animate-[card-rise_.65s_ease-out_both]"><Countdown /></div>}
   </div>
 }
 
@@ -329,7 +342,45 @@ function saveDate() {
 }
 
 export default function App() {
+  const invitation = useRef<HTMLDivElement>(null)
   const [shareStatus, setShareStatus] = useState('')
+  useEffect(() => {
+    if (!invitation.current || !('IntersectionObserver' in window)) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const animations = new Map<Element, Animation>()
+    const shown = new WeakSet<Element>()
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const target = entry.target
+        if (entry.intersectionRatio < .12) {
+          shown.delete(target)
+          continue
+        }
+        if (shown.has(target)) continue
+        shown.add(target)
+        if (reducedMotion.matches || typeof target.animate !== 'function') continue
+        animations.get(target)?.cancel()
+        const animation = target.animate(
+          [{ opacity: .72, filter: 'brightness(1.055)' }, { opacity: 1, filter: 'brightness(1)' }],
+          { duration: 540, easing: 'cubic-bezier(.2,.7,.3,1)' },
+        )
+        animations.set(target, animation)
+        animation.onfinish = () => { if (animations.get(target) === animation) animations.delete(target) }
+      }
+    }, { threshold: .12 })
+    invitation.current.querySelectorAll('section:not(#celebrations), #celebrations [data-scroll-motion], #celebrations article, footer').forEach(node => observer.observe(node))
+    function cancelMotion() {
+      if (!reducedMotion.matches) return
+      animations.forEach(animation => animation.cancel())
+      animations.clear()
+    }
+    reducedMotion.addEventListener('change', cancelMotion)
+    return () => {
+      observer.disconnect()
+      reducedMotion.removeEventListener('change', cancelMotion)
+      animations.forEach(animation => animation.cancel())
+    }
+  }, [])
   async function share() {
     const url = new URL(window.location.href)
     url.hash = ''
@@ -342,7 +393,7 @@ export default function App() {
   }
   return (
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,#f3dbcb,#e3c2ad)] text-wine sm:py-4">
-      <div id="invitation" className="mx-auto w-full max-w-[520px] bg-[#f8edda] shadow-[0_0_60px_#693b2d3d]">
+      <div id="invitation" ref={invitation} className="mx-auto w-full max-w-[520px] bg-[#f8edda] shadow-[0_0_60px_#693b2d3d]">
       <main>
         <WeddingCover />
         <div className="relative isolate bg-[radial-gradient(#97654725_.65px,transparent_.65px)] bg-[size:7px_7px] px-[11px]">
@@ -377,7 +428,7 @@ export default function App() {
 
         <section id="celebrations" aria-labelledby="celebrations-title" className="scroll-mt-3 px-4 pt-12 pb-14 sm:px-8">
           <div className="mx-auto max-w-[1040px]">
-            <div className="mb-10 text-center">
+            <div data-scroll-motion className="mb-10 text-center">
               <div className="mb-3 flex items-center justify-center gap-3 text-bronze"><span className="h-px w-7 bg-bronze/45" /><Flower size={19} /><span className="h-px w-7 bg-bronze/45" /></div>
               <p className={`${label} text-bronze`}>The wedding programme</p>
               <h2 id="celebrations-title" className="mt-2 font-serif text-5xl leading-[.9] font-semibold tracking-[-.045em] sm:text-6xl">The Celebrations</h2>
@@ -432,6 +483,7 @@ export default function App() {
         <p className={`${label} text-[#e4c28b]`}>With love</p>
         <p className="mt-2 font-serif text-5xl">The Rehan Family</p>
         <p className="mt-3 text-[15px]">We can’t wait to celebrate Chahat and Ashish with you.</p>
+        <p className="mt-4 inline-block max-w-full rounded-full border border-gold/60 px-3 py-1.5 text-sm font-semibold break-all text-gold">{weddingHashtag}</p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <button type="button" onClick={saveDate} className={`${button} cursor-pointer border border-[#e4c28b]/75 hover:bg-white/10`}><Icon name="calendar" /> Save the date</button>
           <button type="button" onClick={share} className={`${button} cursor-pointer border border-[#e4c28b]/75 hover:bg-white/10`}><Icon name="link" /> Copy invitation link</button>
